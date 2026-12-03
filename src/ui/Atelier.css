@@ -1,0 +1,251 @@
+.atelier__views {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line-2);
+  background: rgba(11, 11, 12, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+.atelier__views-rule {
+  width: 1px;
+  height: 20px;
+  margin: 0 6px;
+  background: var(--line-2);
+}
+
+.atelier__caption {
+  position: absolute;
+  left: var(--gutter);
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--mute);
+}
+
+.atelier__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--panel-w);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 104px 44px 40px;
+  overflow-y: auto;
+  background: var(--ink-2);
+  border-left: 1px solid var(--line);
+}
+
+.atelier__head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.atelier__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 34px;
+  letter-spacing: 0.12em;
+}
+
+.atelier__slots {
+  display: flex;
+  flex-direction: column;
+}
+
+.atelier__slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 16px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  text-align: left;
+  color: var(--mute-2);
+  transition: color 0.3s;
+}
+
+.atelier__slot:hover,
+.atelier__slot[aria-current='true'] {
+  color: var(--bone);
+}
+
+.atelier__slot-name {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.atelier__slot-num {
+  font-size: 10px;
+  color: var(--mute-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.atelier__slot-value {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--mute);
+}
+
+.atelier__options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.atelier__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--ink-3);
+  text-align: left;
+  transition: border-color 0.3s;
+}
+
+.option:hover {
+  border-color: var(--line-2);
+}
+
+.option[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.option__swatch {
+  display: block;
+  height: 92px;
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+}
+
+.option__name {
+  font-size: 13px;
+}
+
+.option__material {
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--mute-2);
+}
+
+.atelier__note {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--mute-2);
+}
+
+.atelier__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.atelier__actions .btn--outline {
+  flex: 1 1 0;
+}
+
+.atelier__actions .btn--solid {
+  flex: 2 1 0;
+}
+
+@media (max-width: 1100px) {
+  .atelier__caption {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .atelier__panel {
+    top: auto;
+    left: 0;
+    width: auto;
+    height: 50%;
+    gap: 18px;
+    padding: 18px var(--gutter) 24px;
+    border-left: 0;
+    border-top: 1px solid var(--line-2);
+  }
+
+  .atelier__head {
+    display: none;
+  }
+
+  .atelier__slots {
+    flex-direction: row;
+    gap: 22px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .atelier__slot {
+    flex: none;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid transparent;
+  }
+
+  .atelier__slot[aria-current='true'] {
+    border-bottom-color: var(--bone);
+  }
+
+  .atelier__slot-num,
+  .atelier__slot-value {
+    display: none;
+  }
+
+  .atelier__slot-name {
+    font-size: 10px;
+  }
+
+  .option {
+    padding: 10px;
+  }
+
+  .option__swatch {
+    height: 64px;
+  }
+
+  .atelier__views {
+    left: 50%;
+    bottom: calc(50% + 14px);
+    transform: translateX(-50%);
+  }
+
+  .atelier__views .chip {
+    padding: 0 10px;
+  }
+
+  .atelier__actions .btn--outline {
+    display: none;
+  }
+}

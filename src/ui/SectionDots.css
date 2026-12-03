@@ -1,0 +1,46 @@
+.dots {
+  position: fixed;
+  right: calc(var(--gutter) - 19px);
+  top: 50%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-50%);
+}
+
+.dots__dot {
+  position: relative;
+  width: 44px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.dots__dot::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(236, 232, 225, 0.4);
+  transform: translate(-50%, -50%);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.dots__dot[aria-current='true']::before {
+  background: var(--bone);
+  border-color: var(--bone);
+}
+
+[data-section='atelier'] .dots {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .dots {
+    display: none;
+  }
+}

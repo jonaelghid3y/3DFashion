@@ -1,0 +1,33 @@
+@font-face {
+  font-family: 'Anurati';
+  src: url('/fonts/Anurati-Regular.otf') format('opentype');
+  font-display: swap;
+}
+
+:root {
+  --ink: #0b0b0c;
+  --ink-2: #111012;
+  --ink-3: #171619;
+  --bone: #ece8e1;
+  --mute-1: #bdb7af;
+  --mute: #a8a29b;
+  --mute-2: #8f8a84;
+  --mute-3: #6f6a65;
+  --line: rgba(236, 232, 225, 0.08);
+  --line-2: rgba(236, 232, 225, 0.2);
+  --accent: #d90789;
+
+  --font-display: 'Anurati', sans-serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --font-jp: 'Noto Serif JP', serif;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gutter: 56px;
+  --panel-w: 480px;
+}
+
+@media (max-width: 820px) {
+  :root {
+    --gutter: 20px;
+  }
+}

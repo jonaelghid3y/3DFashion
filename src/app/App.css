@@ -1,0 +1,33 @@
+.app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  /* The studio spotlight behind the transparent canvas */
+  background: radial-gradient(ellipse 46% 62% at 50% 34%, #1f1d21 0%, #121113 55%, var(--ink) 100%);
+}
+
+.stage {
+  position: absolute !important;
+  inset: 0;
+  touch-action: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Sections sit over the canvas; only their controls take the pointer, so dragging still rotates the model. */
+.section {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.section a,
+.section button,
+.section aside,
+.section [data-scroll-lock] {
+  pointer-events: auto;
+}
